@@ -7,8 +7,9 @@ export default function ContactBanner() {
       title="Contact"
       highlight="Tulip Bond"
       subtitle="Custom bonded warehouse in SITE, Karachi. Talk to our team about storage, handling and customs requirements."
+      crumbs={[{ name: "Contact" }]}
       image="/contact.jpg"
-      alt="Tulip Bond warehouse office in SITE, Karachi"
+      alt="Open laptop on a desk"
     />
   );
 }

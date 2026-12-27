@@ -7,8 +7,9 @@ const HeroBanner = () => {
       title="About Tulip"
       highlight="Bonded Warehouse"
       subtitle="Dedicated to service since 1984, family-operated bonded warehousing in the heart of SITE, Karachi."
+      crumbs={[{ name: "About" }]}
       image="/bann.png"
-      alt="Tulip Bond bonded warehouse facility in SITE, Karachi"
+      alt="Illustration of a warehouse building with loading bays"
     />
   );
 };

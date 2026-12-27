@@ -1,4 +1,5 @@
 import React from "react";
+import { business } from "@/lib/seo";
 
 const Map: React.FC = () => {
   return (
@@ -15,7 +16,7 @@ const Map: React.FC = () => {
             </h2>
           </div>
           <a
-            href="https://maps.app.goo.gl/8ALkhriZuCCmWNzn6"
+            href={business.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-outline !px-5 !py-2.5"

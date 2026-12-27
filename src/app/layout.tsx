@@ -7,11 +7,12 @@ import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ToastContainer } from "react-toastify";
+import JsonLd from "@/components/JsonLd";
 import {
   defaultDescription,
-  faqJsonLd,
+  defaultTitle,
   localBusinessJsonLd,
-  seoKeywords,
+  SITE_LEGAL_NAME,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
@@ -29,54 +30,16 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+// Canonical, robots and share tags are set per page with pageMetadata().
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Tulip Custom Bonded Warehouse | SITE Karachi",
-    template: `%s | ${SITE_NAME}`,
-  },
+  title: { default: defaultTitle, template: `%s | ${SITE_NAME}` },
   description: defaultDescription,
-  keywords: seoKeywords,
   applicationName: SITE_NAME,
-  authors: [{ name: "Tulip Industries Pvt. Ltd." }],
-  creator: "Tulip Industries Pvt. Ltd.",
-  publisher: "Tulip Industries Pvt. Ltd.",
+  authors: [{ name: SITE_LEGAL_NAME }],
+  creator: SITE_LEGAL_NAME,
+  publisher: SITE_LEGAL_NAME,
   category: "Warehousing",
-  alternates: {
-    canonical: "/",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_PK",
-    url: SITE_URL,
-    siteName: SITE_NAME,
-    title: "Tulip Custom Bonded Warehouse | SITE Karachi",
-    description: defaultDescription,
-    images: [
-      {
-        url: "/logoFinal.png",
-        width: 400,
-        height: 400,
-        alt: "Tulip Bond custom bonded warehouse logo",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tulip Custom Bonded Warehouse | SITE Karachi",
-    description: defaultDescription,
-    images: ["/logoFinal.png"],
-  },
   verification: {
     google: "FjRKWRZpZFZpXULdJ7THlxEzTDFUqwlh0TKgzj81EAs",
   },
@@ -93,23 +56,8 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${jakarta.variable}`}
     >
-      <head>
-        <meta
-          name="google-site-verification"
-          content="FjRKWRZpZFZpXULdJ7THlxEzTDFUqwlh0TKgzj81EAs"
-        />
-      </head>
       <body className="bg-white text-ink antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessJsonLd),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
+        <JsonLd data={localBusinessJsonLd} />
         <ToastContainer />
         <Header />
         {children}

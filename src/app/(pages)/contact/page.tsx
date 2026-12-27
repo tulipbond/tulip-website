@@ -1,24 +1,20 @@
-import type { Metadata } from "next";
-import { seoKeywords, SITE_NAME } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, business, pageMetadata } from "@/lib/seo";
 import ContactView from "./ContactView";
 
-export const metadata: Metadata = {
-  title: "Contact Tulip Bond Warehouse",
-  description:
-    "Contact Tulip Bond for custom bonded warehouse storage in SITE, Karachi. Call +92 331 26159 50 or visit PWL 1/84, F-237, S.I.T.E, Karachi 75700.",
-  keywords: [
-    ...seoKeywords,
-    "contact bonded warehouse Karachi",
-    "warehouse quote Karachi",
-  ],
-  openGraph: {
-    title: `Contact Tulip Bond Warehouse | ${SITE_NAME}`,
-    description:
-      "Get a quote for bonded or private warehouse storage in SITE, Karachi.",
-  },
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata({
+  title: "Contact and Location in SITE, Karachi",
+  description: `Get a warehouse quote from Tulip Bond. Call ${business.telephoneDisplay}, WhatsApp ${business.whatsappDisplay} or visit ${business.streetAddress}, Karachi ${business.postalCode}.`,
+  path: "/contact",
+});
 
 export default function ContactPage() {
-  return <ContactView />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([{ name: "Contact", path: "/contact" }])}
+      />
+      <ContactView />
+    </>
+  );
 }

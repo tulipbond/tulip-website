@@ -16,6 +16,7 @@ interface ServiceCardProps {
   description: string;
   icon: ReactNode;
   link: string;
+  cta: string;
 }
 
 const features: ServiceCardProps[] = [
@@ -25,13 +26,15 @@ const features: ServiceCardProps[] = [
       "Our facility is spread over 2 acres of secure and well-maintained land.",
     icon: <FaLandmark size={20} />,
     link: "/services#acre-land",
+    cta: "See the full site",
   },
   {
     title: "70,000 SQ FT RCC A class Shed",
     description:
       "We offer a spacious 70,000 sq ft RCC A class shed for industrial or storage needs.",
     icon: <FaWarehouse size={20} />,
-    link: "/services#rcc-shed",
+    link: "/private-warehouse",
+    cta: "See covered storage",
   },
   {
     title: "35,000 SQ FT Open Area",
@@ -39,6 +42,7 @@ const features: ServiceCardProps[] = [
       "Ample open space available for outdoor activities, parking, or logistics.",
     icon: <FaMapMarkerAlt size={20} />,
     link: "/services#open-area",
+    cta: "See the open yard",
   },
   {
     title: "24/7 Armed & Unarmed Security",
@@ -46,6 +50,7 @@ const features: ServiceCardProps[] = [
       "Our premises are protected round the clock by armed and unarmed security guards.",
     icon: <FaUserShield size={20} />,
     link: "/services#security",
+    cta: "See security details",
   },
   {
     title: "CCTV Facility",
@@ -53,6 +58,7 @@ const features: ServiceCardProps[] = [
       "State-of-the-art CCTV surveillance systems cover the entire premises.",
     icon: <GiCctvCamera size={20} />,
     link: "/services#cctv",
+    cta: "See CCTV coverage",
   },
   {
     title: "Fire Extinguisher Available",
@@ -60,13 +66,15 @@ const features: ServiceCardProps[] = [
       "Our facility is equipped with fire extinguishers to ensure safety.",
     icon: <FaFireExtinguisher size={20} />,
     link: "/services#fire-safety",
+    cta: "See fire safety",
   },
   {
     title: "Loading & Unloading Facility",
     description:
       "We provide efficient loading and unloading facilities for all types of vehicles.",
     icon: <FaTruckLoading size={20} />,
-    link: "/services#loading-facility",
+    link: "/loading-and-handling",
+    cta: "See loading facilities",
   },
   {
     title: "Lifter Facility",
@@ -74,6 +82,7 @@ const features: ServiceCardProps[] = [
       "On-site lifters are available to assist with heavy equipment and materials.",
     icon: <MdForklift size={20} />,
     link: "/services#lifter-facility",
+    cta: "See lifter facility",
   },
 ];
 
@@ -111,8 +120,8 @@ const Service = () => {
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 {feature.description}
               </p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-red-600 opacity-0 transition duration-300 group-hover:opacity-100">
-                Learn more
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-xs font-semibold uppercase tracking-[0.14em] text-red-600">
+                {feature.cta}
                 <svg
                   className="h-3.5 w-3.5"
                   viewBox="0 0 24 24"

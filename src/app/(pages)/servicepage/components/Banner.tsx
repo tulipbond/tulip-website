@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 interface BannerProps {
   eyebrow?: string;
@@ -7,6 +8,8 @@ interface BannerProps {
   subtitle?: string;
   image?: string;
   alt?: string;
+  /** Trail after Home. The last item is the current page and has no link. */
+  crumbs?: { name: string; href?: string }[];
 }
 
 export default function Banner({
@@ -15,7 +18,8 @@ export default function Banner({
   highlight,
   subtitle,
   image = "/services-banner.jpg",
-  alt = "Pallet racking and a forklift inside the Tulip Bond warehouse",
+  alt = "Forklift beside pallet racking in a warehouse",
+  crumbs,
 }: BannerProps) {
   return (
     <section className="relative isolate flex min-h-[62vh] items-center overflow-hidden">
@@ -34,6 +38,31 @@ export default function Banner({
 
       <div className="shell relative z-10 pb-14 pt-32 md:pb-20 md:pt-40">
         <div className="max-w-3xl">
+          {crumbs && (
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex flex-wrap gap-x-2 gap-y-1 text-sm text-white/70">
+                <li>
+                  <Link href="/" className="hover:text-white">
+                    Home
+                  </Link>
+                </li>
+                {crumbs.map((crumb) => (
+                  <li key={crumb.name} className="flex gap-2">
+                    <span aria-hidden="true">/</span>
+                    {crumb.href ? (
+                      <Link href={crumb.href} className="hover:text-white">
+                        {crumb.name}
+                      </Link>
+                    ) : (
+                      <span aria-current="page" className="text-white">
+                        {crumb.name}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-white/80 backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
             {eyebrow}

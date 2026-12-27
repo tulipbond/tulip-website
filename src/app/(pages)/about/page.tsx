@@ -1,32 +1,25 @@
-import type { Metadata } from "next";
-import { seoKeywords, SITE_NAME } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import HeroBanner from "./components/HeroBanner";
 import Biography from "./components/Biography";
+import History from "./components/History";
 import Owners from "./components/Owners";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About Tulip Industries",
   description:
-    "Tulip Industries Pvt. Ltd. operates a custom bonded warehouse in SITE, Karachi. Learn about our history since 1976 and our founder, Muhammad Afzal Munif.",
-  keywords: [
-    ...seoKeywords,
-    "Tulip Industries Karachi",
-    "warehouse company SITE Karachi",
-  ],
-  openGraph: {
-    title: `About Tulip Industries | ${SITE_NAME}`,
-    description:
-      "Family-operated custom bonded warehouse in SITE, Karachi with decades of warehousing experience.",
-  },
-  alternates: { canonical: "/about" },
-};
+    "Tulip Industries Pvt. Ltd., established in 1976, has run a custom bonded warehouse in SITE, Karachi since 1984. Read our history and meet our founder.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "About", path: "/about" }])} />
       <HeroBanner />
       <Biography />
       <Owners />
+      <History />
     </>
   );
 }

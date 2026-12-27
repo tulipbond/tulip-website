@@ -2,39 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { business } from "@/lib/seo";
+import { business, type Faq } from "@/lib/seo";
 
-const faqs = [
-  {
-    question:
-      "What is a custom bonded warehouse, and how does it benefit my business?",
-    answer:
-      "A custom bonded warehouse is a secure facility where imported goods can be stored without paying duties and taxes until released for local consumption. This helps manage cash flow, store goods securely, and defer customs payments.",
-  },
-  {
-    question:
-      "What types of goods can be stored in Tulip Bonds custom warehouse?",
-    answer:
-      "Tulip Bonds warehouse accommodates a wide range of goods, including perishable items, electronics, industrial equipment, and raw materials, and offering you secure storage options.",
-  },
-  {
-    question: "How long can goods be stored in your bonded warehouse?",
-    answer:
-      "Goods can typically be stored in our bonded warehouse for up to 6 months, depending on customs regulations. During this period, you can re-export, process, or release them after paying the required duties.",
-  },
-  {
-    question: "What security measures are in place at Tulip Bonds warehouse?",
-    answer:
-      "Our warehouse is equipped with 24/7 surveillance, controlled access, and fire suppression systems to ensure the safety and integrity of your goods.",
-  },
-  {
-    question: "How can I track my inventory and manage my stored goods?",
-    answer:
-      "Tulip Bond offers a realtime updates on stock levels, storage duration, and customs clearance status via whatsapp and email.",
-  },
-];
+interface FAQProps {
+  faqs: Faq[];
+  intro?: string;
+}
 
-function FAQ() {
+function FAQ({
+  faqs,
+  intro = "Answers to the questions importers ask us most about bonded storage in Karachi.",
+}: FAQProps) {
   const [open, setOpen] = useState<number | null>(0);
 
   const toggleAccordion = (index: number) => {
@@ -53,8 +31,7 @@ function FAQ() {
             Frequently asked questions
           </h2>
           <p className="mt-4 lead max-w-sm">
-            Answers to the questions importers ask us most about bonded storage
-            in Karachi.
+            {intro}
           </p>
 
           <div className="mt-8 rounded-2xl border border-line bg-white p-6">

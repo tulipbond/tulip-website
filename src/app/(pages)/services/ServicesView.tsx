@@ -10,6 +10,7 @@ import {
 } from "react-icons/fa";
 import { GiCctvCamera } from "react-icons/gi";
 import { MdForklift } from "react-icons/md";
+import ServiceLinks from "@/components/ServiceLinks";
 import Banner from "../servicepage/components/Banner";
 
 interface Service {
@@ -82,11 +83,26 @@ export default function ServicesView() {
   return (
     <>
       <Banner
+        crumbs={[{ name: "Services" }]}
         eyebrow="Our services"
         title="Bonded warehouse services in"
         highlight="Karachi"
         subtitle="Secure storage, open yard space and on-site logistics for importers and industrial clients in SITE, Karachi."
       />
+
+      <section className="section bg-[#F7F7F8]">
+        <div className="shell">
+          <h2 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+            Choose the storage you need
+          </h2>
+          <p className="mb-10 mt-4 max-w-3xl lead">
+            Imports still under customs control go into bonded storage. Cleared
+            or locally bought goods go into private storage. Both use the same
+            guarded site, lifters and loading ramps.
+          </p>
+          <ServiceLinks />
+        </div>
+      </section>
 
       <section className="section bg-white">
         <div className="shell">

@@ -52,6 +52,18 @@
     @apply text-base leading-relaxed text-muted sm:text-lg;
   }
 
+  .prose-copy {
+    @apply space-y-4 text-base leading-relaxed text-muted;
+  }
+
+  .prose-copy a {
+    @apply font-semibold text-ink underline decoration-red-300 underline-offset-4 transition hover:text-red-600;
+  }
+
+  .prose-copy ul {
+    @apply list-disc space-y-2 pl-5 marker:text-red-600;
+  }
+
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-orange-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-600/25 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-red-600/30 focus:outline-none focus-visible:ring-4 focus-visible:ring-red-600/20;
   }

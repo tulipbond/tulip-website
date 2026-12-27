@@ -1,24 +1,6 @@
-"use client";
-import { useEffect, useState } from "react";
 import Image from "next/image";
 
 const Biography = () => {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 40) {
-          clearInterval(interval);
-          return 40;
-        }
-        return prev + 1;
-      });
-    }, 60);
-
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <section className="section bg-white">
       <div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
@@ -47,7 +29,7 @@ const Biography = () => {
           <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-line pt-8">
             <div>
               <dd className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-                {progress}
+                40
                 <span className="text-red-600">+</span>
               </dd>
               <dt className="mt-1 text-xs uppercase tracking-[0.14em] text-muted">
@@ -77,8 +59,8 @@ const Biography = () => {
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
             <Image
-              src="/1.jpg"
-              alt="Industrial cargo stored at Tulip Bond custom bonded warehouse in SITE Karachi"
+              src="/tulip-bond-warehouse-interior.jpg"
+              alt="Cartons and bagged goods stacked inside the Tulip Bond warehouse in SITE, Karachi"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"
               className="object-cover"
@@ -88,7 +70,7 @@ const Biography = () => {
           <div className="relative -mt-16 ml-auto aspect-[4/3] w-3/5 overflow-hidden rounded-2xl border-4 border-white shadow-soft sm:-mt-20 sm:w-1/2">
             <Image
               src="/wareinner.jpg"
-              alt="Interior of the Tulip Bond warehouse facility in SITE Karachi"
+              alt="Empty warehouse floor with a roller door"
               fill
               sizes="(max-width: 1024px) 60vw, 25vw"
               className="object-cover"

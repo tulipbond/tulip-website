@@ -15,7 +15,7 @@ export default function HeroBanner() {
     <section className="relative isolate flex min-h-[88vh] w-full items-center overflow-hidden">
       <Image
         src="/hero-port.jpg"
-        alt="Shipping containers and port cranes near the bonded warehouse terminal in Karachi"
+        alt="Shipping containers and cranes at a port"
         fill
         priority
         sizes="100vw"
@@ -30,7 +30,7 @@ export default function HeroBanner() {
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-white/80 backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-            Customs bonded · Since 1976
+            Customs bonded · Since 1984
           </span>
 
           <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-7xl">

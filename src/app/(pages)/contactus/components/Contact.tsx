@@ -2,6 +2,7 @@
 import { useState } from "react";
 import emailjs from "emailjs-com";
 import "react-toastify/dist/ReactToastify.css";
+import { FaRegClock, FaWhatsapp } from "react-icons/fa";
 import Modal from "@/components/Modal";
 import { business } from "@/lib/seo";
 
@@ -84,9 +85,7 @@ export default function ContactUshtmlForm() {
 
           <div className="mt-10 space-y-3">
             <a
-              href={`https://maps.google.com/?q=${encodeURIComponent(
-                `${business.streetAddress}, ${business.addressLocality}`,
-              )}`}
+              href={business.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-start gap-4 rounded-2xl border border-line bg-white p-5 transition hover:border-red-100 hover:shadow-soft"
@@ -142,6 +141,44 @@ export default function ContactUshtmlForm() {
             </a>
 
             <a
+              href={business.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-4 rounded-2xl border border-line bg-white p-5 transition hover:border-red-100 hover:shadow-soft"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                  WhatsApp
+                </span>
+                <span className="mt-1 block text-sm font-medium text-ink">
+                  {business.whatsappDisplay}
+                </span>
+              </span>
+            </a>
+
+            <div className="flex items-start gap-4 rounded-2xl border border-line bg-white p-5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                <FaRegClock className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                  Opening hours
+                </span>
+                {business.hours.map((slot) => (
+                  <span
+                    key={slot.days}
+                    className="mt-1 block text-sm font-medium text-ink"
+                  >
+                    {slot.days}: {slot.time}
+                  </span>
+                ))}
+              </span>
+            </div>
+
+            <a
               href={`mailto:${business.email}`}
               className="flex items-start gap-4 rounded-2xl border border-line bg-white p-5 transition hover:border-red-100 hover:shadow-soft"
             >
@@ -182,8 +219,9 @@ export default function ContactUshtmlForm() {
 
         <div>
           <form
+            id="quote"
             onSubmit={handleSubmit}
-            className="rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8"
+            className="scroll-mt-28 rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8"
           >
             <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
               Request a quote

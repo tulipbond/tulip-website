@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { FaFacebookF } from "react-icons/fa";
+import { FaFacebookF, FaMapMarkerAlt } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa6";
-import { business } from "@/lib/seo";
+import { business, services } from "@/lib/seo";
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-ink text-white">
+    <footer className="bg-ink pb-20 text-white md:pb-0">
       <div className="shell py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div>
@@ -22,7 +22,8 @@ const Footer: React.FC = () => {
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/55">
               Custom bonded and private warehousing in SITE, Karachi, secure
-              storage, 24/7 protection and on-site logistics since 1976.
+              storage, 24/7 protection and on-site logistics since 1984. Run by
+              Tulip Industries, established in 1976.
             </p>
             <div className="mt-6 flex items-center gap-2">
               <a
@@ -43,6 +44,15 @@ const Footer: React.FC = () => {
               >
                 <FaLinkedinIn className="h-3.5 w-3.5" />
               </a>
+              <a
+                href={business.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Tulip Bond on Google Maps"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-white/40 hover:text-white"
+              >
+                <FaMapMarkerAlt className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
@@ -54,6 +64,7 @@ const Footer: React.FC = () => {
               <p>{business.streetAddress}</p>
               <p>{business.addressLocality}</p>
               <p>Postal: {business.postalCode}</p>
+              <p>Licence no: {business.licence}</p>
               <p>NTN &amp; STN: 0712486-4</p>
             </div>
           </div>
@@ -63,15 +74,45 @@ const Footer: React.FC = () => {
               Contact
             </h2>
             <div className="mt-4 space-y-1.5 text-sm leading-relaxed text-white/65">
-              <p>Tel: 32570409 , 32562367</p>
-              <p>Phone: {business.telephoneDisplay}</p>
-              <p>Fax: 92-21-32562366</p>
+              <p>
+                Phone:{" "}
+                <a href={`tel:${business.phone}`} className="hover:text-white">
+                  {business.telephoneDisplay}
+                </a>
+              </p>
+              <p>
+                WhatsApp:{" "}
+                <a
+                  href={business.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white"
+                >
+                  {business.whatsappDisplay}
+                </a>
+              </p>
+              {business.landlines.map((line) => (
+                <p key={line.tel}>
+                  Tel:{" "}
+                  <a href={`tel:${line.tel}`} className="hover:text-white">
+                    {line.display}
+                  </a>
+                </p>
+              ))}
+              <p>Fax: {business.faxDisplay}</p>
               <a
                 href={`mailto:${business.email}`}
                 className="inline-block text-white/80 underline decoration-white/20 underline-offset-4 transition hover:text-white"
               >
                 {business.email}
               </a>
+              <div className="pt-3">
+                {business.hours.map((slot) => (
+                  <p key={slot.days}>
+                    {slot.days}: {slot.time}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -108,7 +149,22 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+        <nav
+          aria-label="Services"
+          className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/65"
+        >
+          {services.map((service) => (
+            <Link
+              key={service.href}
+              href={service.href}
+              className="transition hover:text-white"
+            >
+              {service.name}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} Tulip Industries Pvt. Ltd. All
             rights reserved.

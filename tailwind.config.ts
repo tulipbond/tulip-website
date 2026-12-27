@@ -27,7 +27,6 @@ export default {
         Brico: ["Roboto Slab", "serif"],
       },
       backgroundImage: {
-        parallex: 'url("/bg_banner.jpg")',
         banner: 'url("/bann.png")',
         contact: 'url("/contact.jpg")',
       },
