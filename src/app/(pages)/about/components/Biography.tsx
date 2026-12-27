@@ -77,9 +77,9 @@ const Biography = () => {
             />
           </div>
 
-          <div className="absolute -left-2 top-6 hidden rounded-2xl bg-white p-5 shadow-soft sm:block">
-            <p className="font-display text-2xl font-semibold text-ink">1984</p>
-            <p className="mt-0.5 text-xs uppercase tracking-[0.14em] text-muted">
+          <div className="absolute -left-2 top-6 hidden rounded-2xl border border-white/20 bg-[#2A2A2E]/80 px-5 py-5 backdrop-blur-md sm:block">
+            <p className="font-display text-2xl font-semibold text-white">1984</p>
+            <p className="mt-0.5 text-xs uppercase tracking-[0.16em] text-white/60">
               Serving since
             </p>
           </div>
