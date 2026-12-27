@@ -35,6 +35,8 @@ export const business = {
   latitude: 24.9057264,
   longitude: 66.9832585,
   mapUrl: "https://www.google.com/maps?cid=4694397045454708313",
+  /** Short form of `hours` for tight spaces such as the footer. */
+  hoursShort: ["Mon–Thu & Sat: 10 AM–5 PM", "Fri: 10 AM–1 PM | Sun: Closed"],
   hours: [
     { days: "Monday to Thursday, Saturday", time: "10 AM to 5 PM" },
     { days: "Friday", time: "10 AM to 1 PM" },

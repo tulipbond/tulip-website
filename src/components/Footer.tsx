@@ -91,14 +91,20 @@ const Footer: React.FC = () => {
                   {business.whatsappDisplay}
                 </a>
               </p>
-              {business.landlines.map((line) => (
-                <p key={line.tel}>
-                  Tel:{" "}
-                  <a href={`tel:${line.tel}`} className="hover:text-white">
-                    {line.display}
-                  </a>
-                </p>
-              ))}
+              <p>
+                Tel:{" "}
+                {business.landlines.map((line, index) => (
+                  <span key={line.tel}>
+                    {index > 0 && " | "}
+                    <a
+                      href={`tel:${line.tel}`}
+                      className="whitespace-nowrap hover:text-white"
+                    >
+                      {index > 0 ? line.display.replace("+92 21 ", "") : line.display}
+                    </a>
+                  </span>
+                ))}
+              </p>
               <p>Fax: {business.faxDisplay}</p>
               <a
                 href={`mailto:${business.email}`}
@@ -107,10 +113,8 @@ const Footer: React.FC = () => {
                 {business.email}
               </a>
               <div className="pt-3">
-                {business.hours.map((slot) => (
-                  <p key={slot.days}>
-                    {slot.days}: {slot.time}
-                  </p>
+                {business.hoursShort.map((line) => (
+                  <p key={line}>{line}</p>
                 ))}
               </div>
             </div>
