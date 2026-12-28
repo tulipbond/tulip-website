@@ -5,7 +5,9 @@ import Features from "@/components/Features";
 import HeroBanner from "@/components/HeroBanner";
 import JsonLd from "@/components/JsonLd";
 import ServiceLinks from "@/components/ServiceLinks";
+import WarehouseGallery from "@/components/WarehouseGallery";
 import { homeFaqs } from "@/lib/faqs";
+import { featuredPhotos } from "@/lib/photos";
 import {
   defaultDescription,
   defaultTitle,
@@ -47,6 +49,7 @@ export default function Home() {
         </div>
       </section>
       <Features />
+      <WarehouseGallery photos={featuredPhotos} showAllLink />
       <Chamber />
       <FAQ faqs={homeFaqs} />
     </>

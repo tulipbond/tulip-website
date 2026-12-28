@@ -4,6 +4,7 @@ import Link from "next/link";
 import FAQ from "@/components/FAQ";
 import JsonLd from "@/components/JsonLd";
 import ServiceLinks from "@/components/ServiceLinks";
+import type { WarehousePhoto } from "@/lib/photos";
 import {
   breadcrumbJsonLd,
   business,
@@ -22,6 +23,7 @@ interface ServicePageProps {
   subtitle: string;
   introTitle: string;
   intro: ReactNode;
+  photo: WarehousePhoto;
   facts: { label: string; value: string }[];
   steps?: { title: string; intro: string; items: { title: string; text: string }[] };
   sections: { title: string; body: ReactNode }[];
@@ -39,6 +41,7 @@ export default function ServicePage({
   subtitle,
   introTitle,
   intro,
+  photo,
   facts,
   steps,
   sections,
@@ -83,8 +86,8 @@ export default function ServicePage({
           <div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
               <Image
-                src="/tulip-bond-warehouse-interior.jpg"
-                alt="Cartons and bagged goods stacked on pallets inside the Tulip Bond warehouse"
+                src={photo.src}
+                alt={photo.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover"

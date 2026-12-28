@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ServicePage from "@/components/ServicePage";
+import { photos } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "/private-warehouse";
@@ -37,6 +38,7 @@ export default function Page() {
           </p>
         </>
       }
+      photo={photos.tyreStorage}
       facts={[
         { label: "Covered space", value: "RCC A class shed" },
         { label: "Outdoor space", value: "35,000 sq ft open yard" },

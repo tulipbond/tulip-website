@@ -11,6 +11,8 @@ import {
 import { GiCctvCamera } from "react-icons/gi";
 import { MdForklift } from "react-icons/md";
 import ServiceLinks from "@/components/ServiceLinks";
+import WarehouseGallery from "@/components/WarehouseGallery";
+import { allPhotos } from "@/lib/photos";
 import Banner from "../servicepage/components/Banner";
 
 interface Service {
@@ -167,6 +169,8 @@ export default function ServicesView() {
           </div>
         </div>
       </section>
+
+      <WarehouseGallery photos={allPhotos} />
     </>
   );
 }

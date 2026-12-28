@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ServicePage from "@/components/ServicePage";
+import { photos } from "@/lib/photos";
 import { business, pageMetadata } from "@/lib/seo";
 
 const path = "/custom-bonded-warehouse";
@@ -38,6 +39,7 @@ export default function Page() {
           </p>
         </>
       }
+      photo={photos.mixedCargo}
       facts={[
         { label: "Licence number", value: business.licence },
         { label: "Operating since", value: "1984" },

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ServicePage from "@/components/ServicePage";
+import { photos } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "/bonded-storage-guide";
@@ -38,6 +39,7 @@ export default function Page() {
           </p>
         </>
       }
+      photo={photos.containerUnloading}
       facts={[
         { label: "Main law", value: "Customs Act, 1969" },
         { label: "Usual storage limit", value: "Up to 6 months" },

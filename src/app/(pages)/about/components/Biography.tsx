@@ -69,8 +69,8 @@ const Biography = () => {
 
           <div className="relative -mt-16 ml-auto aspect-[4/3] w-3/5 overflow-hidden rounded-2xl border-4 border-white shadow-soft sm:-mt-20 sm:w-1/2">
             <Image
-              src="/wareinner.jpg"
-              alt="Empty warehouse floor with a roller door"
+              src="/warehouse/tyre-storage-rcc-shed.jpg"
+              alt="Stacks of new tyres stored in the covered RCC shed at Tulip Bond"
               fill
               sizes="(max-width: 1024px) 60vw, 25vw"
               className="object-cover"

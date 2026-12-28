@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ServicePage from "@/components/ServicePage";
+import { photos } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "/loading-and-handling";
@@ -36,6 +37,7 @@ export default function Page() {
           </p>
         </>
       }
+      photo={photos.forkliftUnloading}
       facts={[
         { label: "Loading", value: "Ramps on site" },
         { label: "Lifting", value: "On-site lifters" },
